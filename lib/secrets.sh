@@ -15,8 +15,8 @@ eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}'
 # Plist key names (lower-cased) whose string or data values are treated as secrets.
 PLIST_SECRET_KEY_REGEX='(serial|licen[cs]e|registration|passw|token|secret|apikey|api_key|private_key|credential|(^|[._-])(key|cert|certificate)</key>)'
 
-# Case-insensitive "key = value" assignments with a secret-looking key.
-SECRET_PATTERNS_CI='(api[_-]?key|secret|passw(or)?d|token|client[_-]?secret|private[_-]?key)["'"'"']?[[:space:]]*[:=][[:space:]]*["'"'"']?[A-Za-z0-9_./+=-]{12,}'
+# Case-insensitive "key = value" assignments with a secret-looking key; values followed by "(" are code.
+SECRET_PATTERNS_CI='(api[_-]?key|secret|passw(or)?d|token|client[_-]?secret|private[_-]?key)["'"'"']?[[:space:]]*[:=][[:space:]]*["'"'"']?[A-Za-z0-9_./+=-]{12,}([^A-Za-z0-9_./+=(-]|$)'
 
 scan_secrets() {
   # scan_secrets <dir>; prints findings and returns 1 when any remain after the allowlist.
